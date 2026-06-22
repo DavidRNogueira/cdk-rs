@@ -1,0 +1,89 @@
+{
+  "ResourceSpecificationVersion": "1.0.0-test",
+  "ResourceTypes": {
+    "AWS::S3::Bucket": {
+      "Documentation": "The AWS::S3::Bucket resource creates an Amazon S3 bucket.",
+      "Properties": {
+        "BucketName": {
+          "Documentation": "A name for the bucket.",
+          "Required": false,
+          "PrimitiveType": "String",
+          "UpdateType": "Mutable"
+        },
+        "Tags": {
+          "Documentation": "Tags to assign to the bucket.",
+          "Required": false,
+          "Type": "List",
+          "ItemType": "Tag",
+          "DuplicatesAllowed": true,
+          "UpdateType": "Mutable"
+        },
+        "BucketEncryption": {
+          "Documentation": "Specifies default encryption for the bucket.",
+          "Required": false,
+          "Type": "BucketEncryption",
+          "UpdateType": "Mutable"
+        }
+      },
+      "Attributes": {
+        "Arn": {
+          "PrimitiveType": "String",
+          "Documentation": "Returns the ARN of the bucket."
+        },
+        "DomainName": {
+          "PrimitiveType": "String",
+          "Documentation": "Returns the DNS name of the bucket."
+        }
+      }
+    }
+  },
+  "PropertyTypes": {
+    "Tag": {
+      "Documentation": "A key-value pair to associate with a resource.",
+      "Properties": {
+        "Key": {
+          "Required": true,
+          "PrimitiveType": "String",
+          "UpdateType": "Mutable"
+        },
+        "Value": {
+          "Required": true,
+          "PrimitiveType": "String",
+          "UpdateType": "Mutable"
+        }
+      }
+    },
+    "AWS::S3::Bucket.BucketEncryption": {
+      "Documentation": "Specifies default encryption for a bucket.",
+      "Properties": {
+        "ServerSideEncryptionConfiguration": {
+          "Required": true,
+          "Type": "List",
+          "ItemType": "ServerSideEncryptionRule",
+          "DuplicatesAllowed": false,
+          "UpdateType": "Mutable"
+        }
+      }
+    },
+    "AWS::S3::Bucket.ServerSideEncryptionRule": {
+      "Documentation": "Specifies a default encryption configuration.",
+      "Properties": {
+        "ServerSideEncryptionByDefault": {
+          "Required": false,
+          "Type": "ServerSideEncryptionByDefault",
+          "UpdateType": "Mutable"
+        }
+      }
+    },
+    "AWS::S3::Bucket.ServerSideEncryptionByDefault": {
+      "Documentation": "Describes the default encryption for a bucket.",
+      "Properties": {
+        "SSEAlgorithm": {
+          "Required": true,
+          "PrimitiveType": "String",
+          "UpdateType": "Mutable"
+        }
+      }
+    }
+  }
+}

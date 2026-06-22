@@ -1,0 +1,4 @@
+{
+  "app": "cargo run -p hello-cdk --quiet --",
+  "output": "cdk.out"
+}
